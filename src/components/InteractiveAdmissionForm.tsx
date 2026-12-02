@@ -153,9 +153,20 @@ export const InteractiveAdmissionForm: React.FC<InteractiveAdmissionFormProps> =
 
   return (
     <div className="w-full max-w-[920px] mx-auto bg-white border-0 sm:border border-[#cbd5e1] sm:shadow-sm rounded-none sm:rounded-sm overflow-hidden font-bn">
-      <div className="px-4 py-4 sm:p-7 md:p-9 space-y-5 sm:space-y-6">
+      <div className="relative px-4 py-4 sm:p-7 md:p-9 space-y-5 sm:space-y-6">
+        {/* Centered Institutional Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0"
+        >
+          <AlJahidLogo
+            customUrl={settings.instituteLogoUrl}
+            className="w-[260px] h-[260px] sm:w-[400px] sm:h-[400px] opacity-[0.055]"
+          />
+        </div>
+
         {/* 1. HEADER: Clean & compact on mobile, strict 3-column aligned on md+ */}
-        <header className="grid grid-cols-[52px_1fr_68px] sm:grid-cols-[120px_1fr_120px] md:grid-cols-[156px_1fr_156px] items-center gap-x-2 sm:gap-x-3 pb-3.5 sm:pb-4 border-b-2 border-[#0f294a]">
+        <header className="relative z-10 grid grid-cols-[52px_1fr_68px] sm:grid-cols-[120px_1fr_120px] md:grid-cols-[156px_1fr_156px] items-center gap-x-2 sm:gap-x-3 pb-3.5 sm:pb-4 border-b-2 border-[#0f294a]">
           {/* Left: AL JAHID Logo */}
           <div className="flex flex-col items-start justify-center gap-1.5">
             <AlJahidLogo
@@ -293,7 +304,7 @@ export const InteractiveAdmissionForm: React.FC<InteractiveAdmissionFormProps> =
         )}
 
         {/* 2. FORM TITLE, SERIAL NO. & SUBMISSION DATE */}
-        <div className="space-y-2.5 sm:space-y-0 sm:flex sm:items-center sm:justify-between gap-3 sm:border-b sm:border-[#cbd5e1] pb-1 sm:pb-4">
+        <div className="relative z-10 space-y-2.5 sm:space-y-0 sm:flex sm:items-center sm:justify-between gap-3 sm:border-b sm:border-[#cbd5e1] pb-1 sm:pb-4">
           <div className="sm:hidden bg-[#0f294a] text-white px-4 py-1.5 text-center text-sm font-bold tracking-wide rounded-sm">
             ভর্তি ফরম
           </div>
@@ -373,7 +384,7 @@ export const InteractiveAdmissionForm: React.FC<InteractiveAdmissionFormProps> =
         )}
 
         {/* 3. TOP BODY: Fields 1-4 + Passport Photo (Horizontal compact card on mobile, Top-Right box on desktop) */}
-        <div className="flex flex-col-reverse md:flex-row items-stretch md:items-start gap-5 sm:gap-6">
+        <div className="relative z-10 flex flex-col-reverse md:flex-row items-stretch md:items-start gap-5 sm:gap-6">
           <div className="flex-1 w-full space-y-4">
             {/* 1. Student Name */}
             <FieldBlock
@@ -581,7 +592,7 @@ export const InteractiveAdmissionForm: React.FC<InteractiveAdmissionFormProps> =
         </div>
 
         {/* 4. REMAINING FIELDS 5-11 */}
-        <div className="space-y-4 sm:space-y-5 pt-2 border-t border-[#e2e8f0]">
+        <div className="relative z-10 space-y-4 sm:space-y-5 pt-2 border-t border-[#e2e8f0]">
           {/* 5. Permanent Address (Full-width single column on mobile for comfortable Bengali typing) */}
           <div className="space-y-2.5">
             <div className="text-sm font-bold text-[#0f294a]">
@@ -966,7 +977,7 @@ export const InteractiveAdmissionForm: React.FC<InteractiveAdmissionFormProps> =
         </div>
 
         {/* 5. DECLARATION & STUDENT SIGNATURE */}
-        <section className="rounded-md border border-[#cbd5e1] bg-[#f8fafc] p-3.5 sm:p-5 space-y-4">
+        <section className="relative z-10 rounded-md border border-[#cbd5e1] bg-[#f8fafc] p-3.5 sm:p-5 space-y-4">
           <div>
             <h2 className="text-xs sm:text-sm font-bold text-[#0f294a] mb-1">অঙ্গীকারনামা</h2>
             <p className="text-xs sm:text-sm leading-relaxed text-[#1e293b]">
@@ -1038,7 +1049,7 @@ export const InteractiveAdmissionForm: React.FC<InteractiveAdmissionFormProps> =
         </section>
 
         {/* 6. BOTTOM SEPARATED ACKNOWLEDGEMENT SECTION */}
-        <section className="pt-4 sm:pt-5 border-t-2 border-dashed border-[#64748b] space-y-3">
+        <section className="relative z-10 pt-4 sm:pt-5 border-t-2 border-dashed border-[#64748b] space-y-3">
           <div>
             <h2 className="text-sm font-bold text-[#0f294a]">ভর্তি প্রাপ্তি স্বীকারপত্র</h2>
             <p className="text-[11px] sm:text-xs text-[#64748b]">
@@ -1122,7 +1133,7 @@ export const InteractiveAdmissionForm: React.FC<InteractiveAdmissionFormProps> =
         </section>
 
         {/* 7. FORM ACTION FOOTER (Thumb-friendly 2+1 minimal grid on mobile, inline row on desktop) */}
-        <div className="pt-4 border-t border-[#e2e8f0] grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-end gap-2.5 sm:gap-3">
+        <div className="relative z-10 pt-4 border-t border-[#e2e8f0] grid grid-cols-2 sm:flex sm:flex-wrap items-center justify-end gap-2.5 sm:gap-3">
           <button
             type="button"
             onClick={onPreview}

@@ -5,7 +5,19 @@ interface LogoProps {
   className?: string;
 }
 
-export const DEFAULT_INSTITUTE_LOGO = `${import.meta.env.BASE_URL}assets/aistudio/image_029399fe.png`;
+function resolveAssetUrl(relativePath: string): string {
+  const basePath = `${import.meta.env.BASE_URL}${relativePath}`;
+  if (typeof window !== 'undefined') {
+    try {
+      return new URL(basePath, window.location.href).href;
+    } catch {
+      return basePath;
+    }
+  }
+  return basePath;
+}
+
+export const DEFAULT_INSTITUTE_LOGO = resolveAssetUrl('assets/aistudio/image_029399fe.png');
 
 export const AlJahidLogo: React.FC<LogoProps> = ({ customUrl, className = 'w-16 h-16' }) => {
   return (
@@ -18,7 +30,7 @@ export const AlJahidLogo: React.FC<LogoProps> = ({ customUrl, className = 'w-16 
   );
 };
 
-export const DEFAULT_BTEB_LOGO = `${import.meta.env.BASE_URL}assets/aistudio/image_59a603d4.png`;
+export const DEFAULT_BTEB_LOGO = resolveAssetUrl('assets/aistudio/image_59a603d4.png');
 
 export const BtebLogo: React.FC<LogoProps> = ({ customUrl, className = 'w-16 h-16' }) => {
   return (

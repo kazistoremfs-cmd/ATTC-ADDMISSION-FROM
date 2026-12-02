@@ -35,13 +35,24 @@ export const A4AdmissionSheet: React.FC<A4AdmissionSheetProps> = ({
       style={{ fontFamily: "'Hind Siliguri', 'Barlow', sans-serif" }}
     >
       {/* Outer Institutional Frame */}
-      <div className="border-[1.5px] border-[#0f294a] p-[16px] min-h-[1076px] flex flex-col justify-between bg-[#ffffff]">
-        <div>
+      <div className="relative overflow-hidden border-[1.5px] border-[#0f294a] p-[16px] min-h-[1076px] flex flex-col justify-between bg-[#ffffff]">
+        {/* Centered Institutional Watermark */}
+        <div
+          aria-hidden="true"
+          className="pointer-events-none select-none absolute inset-0 flex items-center justify-center z-0"
+        >
+          <AlJahidLogo
+            customUrl={settings.instituteLogoUrl}
+            className="w-[420px] h-[420px] opacity-[0.08]"
+          />
+        </div>
+
+        <div className="relative z-10">
           {/* HEADER: Strict 3-Column Alignment */}
-          <header className="grid grid-cols-[96px_1fr_132px] items-center gap-3 pb-2.5 border-b-2 border-[#0f294a]">
+          <header className="grid grid-cols-[100px_1fr_128px] items-center gap-3 pb-2.5 border-b-2 border-[#0f294a]">
             {/* Left: Al Jahid Logo */}
             <div className="flex items-center justify-start">
-              <AlJahidLogo customUrl={settings.instituteLogoUrl} className="w-[78px] h-[78px]" />
+              <AlJahidLogo customUrl={settings.instituteLogoUrl} className="w-[86px] h-[86px]" />
             </div>
 
             {/* Center: Affiliation, Reg Code & EIIN at very top, followed by Institute Title & Address */}
@@ -65,7 +76,7 @@ export const A4AdmissionSheet: React.FC<A4AdmissionSheetProps> = ({
 
             {/* Right: BTEB Logo + Center Phone Number */}
             <div className="flex flex-col items-end justify-center text-right">
-              <BtebLogo customUrl={settings.btebLogoUrl} className="w-[58px] h-[58px]" />
+              <BtebLogo customUrl={settings.btebLogoUrl} className="w-[82px] h-[54px]" />
               <div className="mt-1 text-[10.5px] font-bold text-[#0f294a] tabular-nums leading-tight font-bn">
                 <span className="text-[#475569] font-semibold">মোবাইলঃ </span>
                 <span>{settings.centerPhone || '০১৭১১১৮৪০৯৫'}</span>
@@ -242,7 +253,7 @@ export const A4AdmissionSheet: React.FC<A4AdmissionSheetProps> = ({
         </div>
 
         {/* BOTTOM SEPARATED ACKNOWLEDGEMENT SECTION */}
-        <section className="mt-3 pt-2.5 border-t-[1.5px] border-dashed border-[#475569] relative font-bn">
+        <section className="mt-3 pt-2.5 border-t-[1.5px] border-dashed border-[#475569] relative z-10 font-bn">
           <div className="flex items-center justify-between mb-2">
             <div>
               <div className="text-[13px] font-bold text-[#0f294a]">ভর্তি প্রাপ্তি স্বীকারপত্র</div>

@@ -1,5 +1,6 @@
 import React from 'react';
 import { AlertCircle, CheckCircle2, Download, FilePlus2, Loader2, Settings, X } from 'lucide-react';
+import { AlJahidLogo } from './InstituteLogos';
 
 export interface SubmissionState {
   status: 'idle' | 'generating' | 'sending' | 'success' | 'fallback' | 'error';
@@ -17,6 +18,7 @@ interface SubmissionStatusModalProps {
   onOpenSettings: () => void;
   onResetForm: () => void;
   isAdminMode?: boolean;
+  instituteLogoUrl?: string;
 }
 
 export const SubmissionStatusModal: React.FC<SubmissionStatusModalProps> = ({
@@ -26,6 +28,7 @@ export const SubmissionStatusModal: React.FC<SubmissionStatusModalProps> = ({
   onOpenSettings,
   onResetForm,
   isAdminMode = false,
+  instituteLogoUrl,
 }) => {
   if (state.status === 'idle') return null;
 
@@ -40,15 +43,18 @@ export const SubmissionStatusModal: React.FC<SubmissionStatusModalProps> = ({
     >
       <div className="w-full max-w-md rounded-lg bg-white border border-[#cbd5e1] shadow-xl overflow-hidden">
         <div className="flex items-center justify-between border-b border-[#e2e8f0] px-5 py-3.5">
-          <h3 className="text-sm font-bold text-[#0f294a]">
-            {isBusy
-              ? 'ভর্তি ফরম প্রসেস হচ্ছে'
-              : state.status === 'success'
-              ? 'আবেদন সফলভাবে জমা হয়েছে'
-              : state.status === 'fallback'
-              ? 'পিডিএফ ডাউনলোড সম্পন্ন হয়েছে'
-              : 'আবেদন পাঠাতে সমস্যা হয়েছে'}
-          </h3>
+          <div className="flex items-center gap-2.5 min-w-0">
+            <AlJahidLogo customUrl={instituteLogoUrl} className="w-8 h-8 shrink-0" />
+            <h3 className="text-sm font-bold text-[#0f294a] truncate">
+              {isBusy
+                ? 'ভর্তি ফরম প্রসেস হচ্ছে'
+                : state.status === 'success'
+                ? 'আবেদন সফলভাবে জমা হয়েছে'
+                : state.status === 'fallback'
+                ? 'পিডিএফ ডাউনলোড সম্পন্ন হয়েছে'
+                : 'আবেদন পাঠাতে সমস্যা হয়েছে'}
+            </h3>
+          </div>
           {!isBusy && (
             <button
               type="button"

@@ -49,7 +49,11 @@ export const SignaturePad: React.FC<SignaturePadProps> = ({ value, onChange, err
     };
 
     initCanvas();
-    const observer = new ResizeObserver(() => initCanvas());
+    const observer = new ResizeObserver(() => {
+      if (!isDrawingRef.current) {
+        initCanvas();
+      }
+    });
     observer.observe(canvas);
     return () => observer.disconnect();
   }, [mode, value]);

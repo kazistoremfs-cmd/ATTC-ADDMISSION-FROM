@@ -29,7 +29,8 @@ interface AdminSettingsModalProps {
 const APPS_SCRIPT_TEMPLATE = `function doPost(e) {
   try {
     var payload = JSON.parse(e.postData.contents);
-    var receiverEmail = payload.receiverEmail || Session.getActiveUser().getEmail();
+    var secretEmail = PropertiesService.getScriptProperties().getProperty('RECEIVER_EMAIL');
+    var receiverEmail = secretEmail || payload.receiverEmail || Session.getActiveUser().getEmail();
     var formData = payload.formData || {};
     var pdfBlob = Utilities.newBlob(
       Utilities.base64Decode(payload.pdfBase64),
@@ -245,7 +246,7 @@ export const AdminSettingsModal: React.FC<AdminSettingsModalProps> = ({
 
             <div>
               <label className="block text-xs font-semibold text-[#0f294a] mb-1">
-                আবেদন ফরম পাঠানোর ইমেইল ঠিকানা
+                আবেদন ফরম পাঠানোর ইমেইল ঠিকানা (ঐচ্ছিক — গোপন রাখতে ফাঁকা রাখুন)
               </label>
               <div className="relative">
                 <Mail className="w-4 h-4 text-[#64748b] absolute left-3 top-1/2 -translate-y-1/2" />
@@ -253,10 +254,13 @@ export const AdminSettingsModal: React.FC<AdminSettingsModalProps> = ({
                   type="email"
                   value={draft.receiverEmail}
                   onChange={(e) => setDraft({ ...draft, receiverEmail: e.target.value })}
-                  placeholder="admission@aljahidttc.edu.bd"
+                  placeholder="সার্ভার থেকে গোপনে সেট করা থাকলে ফাঁকা রাখুন"
                   className="w-full rounded border border-[#cbd5e1] pl-9 pr-3 py-2 text-sm text-[#0f172a] focus:border-[#0f294a] focus:outline-none"
                 />
               </div>
+              <p className="mt-1 text-[11px] text-[#64748b]">
+                নিরাপত্তার জন্য এই ঘরটি ফাঁকা রেখে Google Apps Script-এর Script Properties-এ ইমেইল দিলে হ্যাকার বা কেউই ওয়েবসাইটের কোড/লিংক থেকে আপনার ইমেইল দেখতে পারবে না।
+              </p>
             </div>
 
             <div>
@@ -370,9 +374,9 @@ export const AdminSettingsModal: React.FC<AdminSettingsModalProps> = ({
             {showScriptGuide && (
               <div className="mt-2.5 rounded border border-[#cbd5e1] bg-[#f8fafc] p-3 space-y-2">
                 <ol className="list-decimal pl-4 text-[11.5px] text-[#334155] space-y-1">
-                  <li>একটি গুগল শিট খুলে Extensions &rarr; Apps Script-এ যান।</li>
-                  <li>নিচের কোডটি পেস্ট করে Deploy &rarr; New deployment &rarr; Web app নির্বাচন করুন।</li>
-                  <li>Execute as: Me এবং Who has access: Anyone দিয়ে Deploy করে URL-টি উপরে বসান।</li>
+                  <li>একটি গুগল শিট খুলে Extensions &rarr; Apps Script-এ যান এবং নিচের কোডটি পেস্ট করুন।</li>
+                  <li>ইমেইল গোপন রাখতে Apps Script-এর Project Settings &rarr; Script Properties-এ Property: <code>RECEIVER_EMAIL</code> এবং Value হিসেবে আপনার Gmail ঠিকানা যোগ করুন।</li>
+                  <li>Deploy &rarr; New deployment &rarr; Web app নির্বাচন করে Execute as: Me এবং Who has access: Anyone দিয়ে Deploy করুন ও প্রাপ্ত URL-টি উপরে বসান।</li>
                 </ol>
                 <div className="relative">
                   <button

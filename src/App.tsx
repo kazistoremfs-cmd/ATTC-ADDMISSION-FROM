@@ -159,7 +159,7 @@ export default function App() {
 
     setSubmissionState({
       status: 'sending',
-      message: `${settings.receiverEmail || 'প্রতিষ্ঠানের ইমেইলে'} আবেদন ও পিডিএফ পাঠানো হচ্ছে...`,
+      message: 'প্রতিষ্ঠানের নির্ধারিত ইমেইলে আবেদন ও পিডিএফ পাঠানো হচ্ছে...',
     });
 
     const result = await submitApplicationToWebhook(settings, formData, pdf);
@@ -368,6 +368,7 @@ export default function App() {
         onOpenSettings={() => setIsSettingsOpen(true)}
         onResetForm={handleResetNewForm}
         isAdminMode={isAdminMode}
+        instituteLogoUrl={settings.instituteLogoUrl}
       />
     </div>
   );

@@ -4,8 +4,9 @@ const SETTINGS_STORAGE_KEY = 'ajttc_admin_settings_v1';
 const SERIAL_COUNTER_KEY = 'ajttc_serial_counter_v1';
 
 export const DEFAULT_ADMIN_SETTINGS: AdminSettings = {
-  receiverEmail: 'aljahidttc.admission@gmail.com',
-  webhookUrl: '',
+  receiverEmail: '',
+  webhookUrl:
+    'https://script.google.com/macros/s/AKfycbyFkvkM__1lPjFkc05_18ZeJejRAq2kAxTjwQRpaXc-b8P4It9z5CS_j9QD-Pz1bi-eyQ/exec',
   logToSheet: true,
   centerPhone: '০১৭১১১৮৪০৯৫',
   instituteLogoUrl: '',
@@ -13,12 +14,14 @@ export const DEFAULT_ADMIN_SETTINGS: AdminSettings = {
 };
 
 export function encodeStudentLinkConfig(settings: AdminSettings): string {
-  const payload = {
-    e: settings.receiverEmail,
+  const payload: { e?: string; w: string; l: number; p: string } = {
     w: settings.webhookUrl,
     l: settings.logToSheet ? 1 : 0,
     p: settings.centerPhone,
   };
+  if (settings.receiverEmail.trim()) {
+    payload.e = settings.receiverEmail.trim();
+  }
   const json = JSON.stringify(payload);
   const bytes = new TextEncoder().encode(json);
   let binary = '';
@@ -57,7 +60,7 @@ export function decodeStudentLinkConfig(encoded: string): Partial<AdminSettings>
 export function buildStudentShareUrl(settings: AdminSettings): string {
   const baseUrl = `${window.location.origin}${window.location.pathname}`;
   const hasCustom =
-    settings.webhookUrl.trim().length > 0 ||
+    settings.webhookUrl.trim() !== DEFAULT_ADMIN_SETTINGS.webhookUrl ||
     settings.receiverEmail !== DEFAULT_ADMIN_SETTINGS.receiverEmail ||
     settings.centerPhone !== DEFAULT_ADMIN_SETTINGS.centerPhone ||
     settings.logToSheet !== DEFAULT_ADMIN_SETTINGS.logToSheet;
@@ -74,9 +77,16 @@ export function loadAdminSettings(): AdminSettings {
     const raw = localStorage.getItem(SETTINGS_STORAGE_KEY);
     if (raw) {
       const parsed = JSON.parse(raw) as Partial<AdminSettings>;
-      merged = { ...merged, ...parsed };
+      merged = {
+        ...merged,
+        ...parsed,
+        webhookUrl: parsed.webhookUrl?.trim() ? parsed.webhookUrl : DEFAULT_ADMIN_SETTINGS.webhookUrl,
+      };
       if (merged.centerPhone === '+880 1711-000000') {
         merged.centerPhone = DEFAULT_ADMIN_SETTINGS.centerPhone;
+      }
+      if (merged.receiverEmail === 'aljahidttc.admission@gmail.com') {
+        merged.receiverEmail = '';
       }
     }
   } catch {
