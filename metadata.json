@@ -1,0 +1,6 @@
+{
+  "name": "AL JAHID TECHNICAL TRAINING CENTER - Admission Form",
+  "description": "Official bilingual (Bengali & English) online admission form with digital signature, photo upload, A4 PDF generation, and email submission for Al Jahid Technical Training Center (Govt. Reg. Code: 64033, EIIN: 135557).",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
